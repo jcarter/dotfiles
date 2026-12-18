@@ -30,6 +30,7 @@ fnox = "latest"
 fzf = "latest"
 gh = "latest"
 git = "latest"
+glow = "latest"
 go = "latest"
 herdr = "latest"
 markitdown = { version = "0.1.7", extras = "all", uvx_args = "--python 3.13" }
