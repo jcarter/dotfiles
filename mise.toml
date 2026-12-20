@@ -13,6 +13,45 @@ preferred_view_style = "list"
 NSGlobalDomain = { AppleInterfaceStyle = "Dark" }
 "com.apple.dock" = { "autohide-delay" = 0.0, "autohide-time-modifier" = 0.2 }
 
+[bootstrap.macos.defaults."com.superlogical.rex"]
+"Workspace.terminalFontName" = "Maple Mono NF"
+"Workspace.terminalFontPointSize" = 14.0
+"Workspace.terminalFontSmoothing" = false
+"Workspace.terminalCellHeightPercent" = 0.0
+"Workspace.terminalCursorStyle" = "bar"
+"Workspace.terminalCursorBlinkUsesCustomInterval" = false
+"Workspace.terminalCursorBlinkIntervalMilliseconds" = 500
+"Workspace.terminalCopyOnSelect" = true
+"Workspace.terminalImproveTextContrast" = true
+"Workspace.terminalSelectionBackground" = "theme"
+"Workspace.terminalSelectionForeground" = "theme"
+"Workspace.terminalSelectionRoundedCorners" = true
+"Workspace.terminalSmoothScrolling" = true
+"Workspace.terminalUseThemePalette" = false
+"Workspace.terminalUsesDisplayP3" = false
+"Workspace.cursorShader" = "blazeNoTrail"
+"Workspace.cursorShadersEnabled" = true
+"Workspace.darkUsesExtendedThemePalette" = true
+"Workspace.interfaceStyle" = "useTheme"
+"Workspace.lightThemeID" = "merino-light"
+"Workspace.animationStyle" = "snappy"
+"Workspace.paneDensity" = "comfortable"
+"Workspace.activePaneBorderTransition" = "fade"
+"Workspace.showsActivePaneBorder" = true
+"Workspace.inactivePaneFadeMode" = "both"
+"Workspace.usesStandardInactiveWindowPaneStyles" = true
+"Workspace.activityGrouping" = "priority"
+"Workspace.notificationPosition" = "bottom-right"
+"Workspace.shellIconTheme" = "default"
+"Workspace.sidebarPosition" = "left"
+"Workspace.sidebarShowsActivity" = false
+"Workspace.tabBarEdge" = "top"
+"Workspace.tabIconColorMode" = "always"
+"Workspace.tabIconTintMode" = "off"
+"Workspace.tabStyle" = "vertical"
+"Workspace.tabsFillAvailableSpace" = false
+"Workspace.toolbarBehavior" = "alwaysShow"
+
 [bootstrap.brew]
 adopt = true
 
@@ -33,6 +72,7 @@ adopt = true
 "~/.config/mise/config.macos-x64.toml" = { source = "home/.config/mise/config.macos-x64.toml", mode = "symlink" }
 "~/.config/mise/config.toml" = { source = "home/.config/mise/config.toml", mode = "symlink" }
 "~/.config/mise/miserc.toml" = { source = "home/.config/mise/miserc.toml", mode = "symlink" }
+"~/.config/rex" = { source = "home/.config/rex", mode = "symlink-each" }
 "~/.config/yazi" = { source = "home/.config/yazi", mode = "symlink-each" }
 "~/.omp/agent/themes" = { source = "home/.omp/agent/themes", mode = "symlink-each" }
 "~/.omp/agent/config.yml/shared" = { source = "templates/omp/config.yml", merge = true, permissions = "0600" }
