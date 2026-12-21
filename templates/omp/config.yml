@@ -61,3 +61,7 @@ power:
   sleepPrevention: system
 live:
   voice: juniper
+tui:
+  vimMode: false
+update:
+  auto: false
