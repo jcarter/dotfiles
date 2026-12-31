@@ -13,6 +13,7 @@ saved_config="$temporary_dir/saved.yml"
 fnox_log="$temporary_dir/fnox.log"
 fnox_value="$temporary_dir/fnox.value"
 protected_value='https://hindsight.example/api?scope=prod*&set=[one]'
+inherited_role=''
 
 fail() {
     printf 'FAIL: %s\n' "$1" >&2
@@ -45,6 +46,7 @@ run_mise() {
         MISE_TRUSTED_CONFIG_PATHS="$test_repo" \
         FNOX_LOG="$fnox_log" \
         FNOX_VALUE="$fnox_value" \
+        ${inherited_role:+"DOTFILES_ROLE=$inherited_role"} \
         mise -C "$test_repo" "$@"
 }
 
@@ -171,8 +173,9 @@ fi
 grep -Fq 'No live OMP config' <<<"$sync_error" || fail 'missing live config error is unclear'
 cmp -s "$saved_config" "$shared_source" || fail 'failed sync-back changed the shared source'
 
-apply_config > "$temporary_dir/work.out" 2>&1
-run_mise run omp-hindsight >> "$temporary_dir/work.out" 2>&1
+# The configured work role overrides an inherited personal role.
+inherited_role=personal apply_config > "$temporary_dir/work.out" 2>&1
+inherited_role=personal run_mise run omp-hindsight >> "$temporary_dir/work.out" 2>&1
 assert_line '  backend: off'
 ! config_drifted || fail 'work apply left declared keys drifted'
 [[ ! -e "$fnox_log" ]] || fail 'work role read the secret'
@@ -190,5 +193,10 @@ grep -Fq 'DOTFILES_ROLE' <<<"$role_error" || fail 'unknown role error does not n
 rm "$test_repo/mise.local.toml"
 expect_failure apply_config
 cmp -s "$saved_config" "$live_config" || fail 'invalid role changed the live config'
+
+# Without local config, an inherited personal role switches the backend from off.
+inherited_role=personal apply_config >> "$temporary_dir/personal.out" 2>&1
+assert_line '  backend: hindsight'
+[[ ! -e "$fnox_log" ]] || fail 'inherited role merge read the secret'
 
 printf '%s\n' 'OMP merge tests passed.'

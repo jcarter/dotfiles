@@ -26,7 +26,7 @@ globs:
 - `install.sh` ensures Xcode Command Line Tools, installs mise, trusts `mise.toml`, runs `mise bootstrap packages apply --yes`, prompts for 1Password, then runs `mise bootstrap --yes`.
 - On existing Macs, identical installed apps are adopted in place; casks Homebrew installed on Apple Silicon stay Homebrew-owned until removed from Homebrew.
 - Orca is intentionally not managed; the user installs it by hand.
-- `mise.local.toml` is untracked and contains non-secret host differences, including `DOTFILES_ROLE = "personal"` or `"work"` under `[env]`. Tasks receive it from mise; `templates/omp/role.yml.tera` reads it from the file because merge sources do not see `[env]`, and fails on any other value.
+- `mise.local.toml` is untracked and contains non-secret host differences, including `DOTFILES_ROLE = "personal"` or `"work"` under `[env]`. With mise 2026.12.22 or newer, tasks and `templates/omp/role.yml.tera` use the same resolved role. The configured value overrides the shell; the template rejects missing or invalid roles.
 - Secrets stay in 1Password and are resolved through fnox. Never write secret values into tracked files or local mise configuration.
 
 ## Commands

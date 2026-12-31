@@ -57,7 +57,7 @@ Secrets stay in 1Password. Personal OMP uses Hindsight through fnox. Work OMP se
 mise merges only the keys this repository declares into `~/.omp/agent/config.yml`. OMP owns every other key, and its own changes survive `mise run sync`.
 
 - `templates/omp/config.yml` holds the keys shared by every Mac.
-- `templates/omp/role.yml.tera` holds `memory.backend` for each role.
+- `templates/omp/role.yml.tera` sets `memory.backend` from `DOTFILES_ROLE` (requires mise 2026.12.22 or newer). The shell supplies the role only if mise leaves it unset. The merge fails unless the role is `personal` or `work`.
 - `templates/omp/sync-ignore.txt` lists the key paths sync-back never copies: each Mac's models (`modelRoles`, `task.agentModelOverrides`), role keys, OMP's `setupVersion`, and secrets.
 - `mise run omp-hindsight` sets the personal `hindsight.apiUrl`; bootstrap runs it after tools are installed, so `mise run sync` also picks up a changed URL.
 
