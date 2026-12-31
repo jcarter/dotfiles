@@ -1,0 +1,163 @@
+/* Everforest Light (medium) for Tern. Works without omp.
+   Palette: https://github.com/sainnhe/everforest (MIT) */
+:root {
+  color-scheme: light;
+
+  /* Palette */
+  --ef-bg0: #FDF6E3;
+  --ef-line: #E0DCC7;
+  --ef-fg: #5C6A72;
+  --ef-quiet: #829181;
+  --ef-red: #F85552;
+  --ef-orange: #F57D26;
+  --ef-yellow: #DFA000;
+  --ef-green: #8DA101;
+  --ef-aqua: #35A77C;
+  --ef-blue: #3A94C5;
+  --ef-purple: #DF69BA;
+  --ef-black: #5C6A72;
+  --ef-white: #E6E2CC;
+  --ef-bright-black: #5C6A72;
+
+  /* Surfaces: well, page, card, raised, popover */
+  --bg-1: #EFEBD4;
+  --tn-bg-2: #F4F0D9;
+  --bg-4: #F4F0D9;
+  --bg-5: #EFEBD4;
+  --bg-6: #F4F0D9;
+  --tn-selection-face: #EAEDC8;
+
+  /* Interface text, darkened from the palette to stay readable when small */
+  --t1: #414D54;
+  --t2: #525E66;
+  --t3: #606D5F;
+  --t4: #829181;
+  --accent-ink: #627001;
+
+  /* Fills under white text */
+  --accent-fill: #6D7D01;
+  --ok-fill: #6D7D01;
+  --bad-fill: #EB0E0A;
+  --warn-fill: #C25709;
+  --live-fill: #317CA5;
+  --grad-ink: #000000;
+
+  /* Terminal */
+  --tv-bg: var(--ef-bg0);
+  --tv-fg: var(--ef-fg);
+  --tv-cur: var(--ef-fg);
+  --tv-cur-ink: var(--ef-bg0);
+  --tv-sel-a: var(--ef-green);
+  --tv-sel-b: var(--ef-aqua);
+  --ansi0: var(--ef-black);
+  --ansi1: var(--ef-red);
+  --ansi2: var(--ef-green);
+  --ansi3: var(--ef-yellow);
+  --ansi4: var(--ef-blue);
+  --ansi5: var(--ef-purple);
+  --ansi6: var(--ef-aqua);
+  --ansi7: var(--ef-white);
+  --ansi8: var(--ef-bright-black);
+  --ansi9: var(--ef-red);
+  --ansi10: var(--ef-green);
+  --ansi11: var(--ef-yellow);
+  --ansi12: var(--ef-blue);
+  --ansi13: var(--ef-purple);
+  --ansi14: var(--ef-aqua);
+  --ansi15: var(--ef-white);
+
+  /* Accent and status */
+  --accent: var(--ef-green);
+  --a1: var(--ef-aqua);
+  --a2: var(--ef-green);
+  --ok: var(--ef-green);
+  --bad: var(--ef-red);
+  --warn: var(--ef-orange);
+  --live: var(--ef-blue);
+  --warn-mark: var(--ef-orange);
+  --tn-yellow-mark: var(--ef-yellow);
+  --tn-cyan-mark: var(--ef-aqua);
+  --tn-sel: var(--ef-green);
+  --tn-glow-near: var(--ef-aqua);
+  --tn-glow-mid: var(--ef-aqua);
+  --tn-glow-far: var(--ef-blue);
+
+  /* Code */
+  --tk-comment: var(--ef-quiet);
+  --tk-doc: var(--ef-quiet);
+  --tk-keyword: var(--ef-red);
+  --tk-function: var(--ef-green);
+  --tk-macro: var(--ef-aqua);
+  --tk-variable: var(--ef-fg);
+  --tk-property: var(--ef-blue);
+  --tk-string: var(--ef-green);
+  --tk-escape: var(--ef-yellow);
+  --tk-number: var(--ef-purple);
+  --tk-constant: var(--ef-purple);
+  --tk-type: var(--ef-yellow);
+  --tk-tag: var(--ef-orange);
+  --tk-heading: var(--ef-orange);
+  --tk-link: var(--ef-blue);
+  --tk-operator: var(--ef-orange);
+  --tk-punct: var(--ef-quiet);
+  --tk-inserted: var(--ef-green);
+  --tk-deleted: var(--ef-red);
+
+  /* omp chats */
+  --omp-accent: var(--ef-green);
+  --omp-border: var(--ef-line);
+  --omp-borderAccent: var(--ef-green);
+  --omp-borderMuted: var(--ef-quiet);
+  --omp-success: var(--ef-green);
+  --omp-error: var(--ef-red);
+  --omp-warning: var(--ef-orange);
+  --omp-muted: var(--ef-quiet);
+  --omp-dim: var(--ef-quiet);
+  --omp-thinkingText: var(--ef-quiet);
+  --omp-customMessageLabel: var(--ef-green);
+  --omp-toolOutput: var(--ef-fg);
+  --omp-toolDiffAdded: var(--ef-green);
+  --omp-toolDiffRemoved: var(--ef-red);
+  --omp-toolDiffContext: var(--ef-quiet);
+  --omp-mdHeading: var(--ef-orange);
+  --omp-mdLink: var(--ef-blue);
+  --omp-mdLinkUrl: var(--ef-quiet);
+  --omp-mdCode: var(--ef-aqua);
+  --omp-mdCodeBlock: var(--ef-aqua);
+  --omp-mdCodeBlockBorder: var(--ef-quiet);
+  --omp-mdQuote: var(--ef-quiet);
+  --omp-mdQuoteBorder: var(--ef-quiet);
+  --omp-mdHr: var(--ef-quiet);
+  --omp-mdListBullet: var(--ef-orange);
+  --omp-syntaxComment: var(--ef-quiet);
+  --omp-syntaxKeyword: var(--ef-red);
+  --omp-syntaxFunction: var(--ef-green);
+  --omp-syntaxVariable: var(--ef-fg);
+  --omp-syntaxString: var(--ef-green);
+  --omp-syntaxNumber: var(--ef-purple);
+  --omp-syntaxType: var(--ef-yellow);
+  --omp-syntaxOperator: var(--ef-orange);
+  --omp-syntaxPunctuation: var(--ef-quiet);
+  --omp-thinkingOff: var(--ef-quiet);
+  --omp-thinkingMinimal: var(--ef-quiet);
+  --omp-thinkingLow: var(--ef-purple);
+  --omp-thinkingMedium: var(--ef-aqua);
+  --omp-thinkingHigh: var(--ef-orange);
+  --omp-thinkingXhigh: var(--ef-red);
+  --omp-bashMode: var(--ef-orange);
+  --omp-pythonMode: var(--ef-green);
+  --omp-btwMode: var(--ef-blue);
+  --omp-statusLineSep: var(--ef-quiet);
+  --omp-statusLineModel: var(--ef-green);
+  --omp-statusLinePath: var(--ef-blue);
+  --omp-statusLineGitClean: var(--ef-green);
+  --omp-statusLineGitDirty: var(--ef-orange);
+  --omp-statusLineContext: var(--ef-yellow);
+  --omp-statusLineSpend: var(--ef-quiet);
+  --omp-statusLineStaged: var(--ef-green);
+  --omp-statusLineDirty: var(--ef-orange);
+  --omp-statusLineUntracked: var(--ef-red);
+  --omp-statusLineOutput: var(--ef-fg);
+  --omp-statusLineCost: var(--ef-yellow);
+  --omp-statusLineSubagents: var(--ef-aqua);
+}

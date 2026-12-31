@@ -28,8 +28,8 @@ task:
     commits: generic
     enabled: false
 theme:
-  dark: everforest-dark
-  light: everforest-light
+  dark: everforest-dark-medium
+  light: everforest-light-medium
 symbolPreset: nerd
 statusLine:
   preset: default

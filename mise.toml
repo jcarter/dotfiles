@@ -35,6 +35,7 @@ adopt = true
 "~/.config/mise/miserc.toml" = { source = "home/.config/mise/miserc.toml", mode = "symlink" }
 "~/.config/yazi" = { source = "home/.config/yazi", mode = "symlink-each" }
 "~/.omp/agent/themes" = { source = "home/.omp/agent/themes", mode = "symlink-each" }
+"~/Library/Application Support/Tern/themes" = { source = "home/Library/Application Support/Tern/themes", mode = "symlink-each" }
 "~/.omp/agent/config.yml/shared" = { source = "templates/omp/config.yml", merge = true, permissions = "0600" }
 "~/.omp/agent/config.yml/role" = { source = "templates/omp/role.yml.tera", template = "tera", merge = true }
 "~/.omp/agent/config.yml/hindsight" = { source = "templates/omp/hindsight.yml.tera", template = "tera", merge = true }
